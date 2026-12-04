@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="Поисковик цитат и шуток с бесплатными публичными API">
+  <title>Quote & Joke Search</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка с иконкой -->
+  <header class="header">
+    <div class="header-inner">
+      <img src="favicon.svg" alt="Иконка приложения" class="logo" width="40" height="40">
+      <div class="brand">
+        <h1>Quote &amp; Joke Search</h1>
+        <p class="subtitle">Поисковик цитат и шуток</p>
+      </div>
+      <span class="api-tag">API: DummyJSON + JokeAPI</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Вступление -->
+    <section class="intro">
+      <h2>Найдите цитату или шутку</h2>
+      <p>Введите слово, выберите раздел и фильтры или нажмите «Случайная».</p>
+    </section>
+
+    <!-- Панель поиска -->
+    <section class="panel" aria-label="Поиск">
+
+      <div class="search-row">
+        <input id="query" type="search" placeholder="Слово или тема, например: love" autocomplete="off">
+        <button id="searchBtn" class="btn primary">Найти</button>
+        <button id="randomBtn" class="btn">🎲 Случайная</button>
+      </div>
+
+      <div class="modes" role="group" aria-label="Раздел">
+        <button class="mode active" data-mode="all">Всё вместе</button>
+        <button class="mode" data-mode="quotes">Цитаты</button>
+        <button class="mode" data-mode="jokes">Шутки</button>
+      </div>
+
+      <div class="filters">
+        <label>Жанр
+          <select id="genre">
+            <option value="all">Все жанры</option>
+            <option value="philosophy">Философия</option>
+            <option value="motivation">Мотивация</option>
+            <option value="life">Жизнь</option>
+            <option value="humor">Юмор</option>
+            <option value="programming">Программирование</option>
+            <option value="general">Общие</option>
+          </select>
+        </label>
+
+        <label>Автор / философ
+          <select id="author">
+            <option value="all">Все</option>
+          </select>
+        </label>
+
+        <button id="resetBtn" class="btn small">Сбросить фильтры</button>
+      </div>
+
+      <p class="note">У шуток нет автора, поэтому при выборе автора показываются только цитаты.</p>
+    </section>
+
+    <!-- Сообщения: загрузка, ошибка, «ничего не найдено» -->
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="hint" class="hint hidden"></div>
+
+    <!-- Сюда JavaScript добавляет карточки -->
+    <section id="results" class="results"></section>
+
+    <!-- Как это работает (для защиты проекта) -->
+    <section class="info" aria-label="Как это работает">
+      <div class="info-item">
+        <span class="step-num">1</span>
+        <h3>Запрос</h3>
+        <p>Браузер отправляет GET-запрос к API с помощью fetch.</p>
+      </div>
+      <div class="info-item">
+        <span class="step-num">2</span>
+        <h3>Ответ</h3>
+        <p>Сервер возвращает данные в формате JSON.</p>
+      </div>
+      <div class="info-item">
+        <span class="step-num">3</span>
+        <h3>Карточки</h3>
+        <p>JavaScript превращает JSON в карточки на странице.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Данные:
+    <a href="https://dummyjson.com/docs/quotes" target="_blank" rel="noopener">DummyJSON Quotes</a> и
+    <a href="https://jokeapi.dev" target="_blank" rel="noopener">JokeAPI</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
